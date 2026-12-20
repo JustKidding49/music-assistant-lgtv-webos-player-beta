@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.6.2 · TV LG (testée sur webOS 5.x)
+Version 0.6.3 · TV LG (testée sur webOS 5.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -95,13 +95,13 @@ Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
 
 | Rubrique | Contenu |
 | --- | --- |
-| **Connexions** | Music Assistant, appairage (code de ce lecteur), Home Assistant |
+| **Connexions** | Music Assistant, Home Assistant |
 | **Affichage** | Style **moderne** ou **classique**, atténuation de l’écran après inactivité (5, 10, 2 minutes ou jamais) |
 | **Date et météo** | Format de la date et de l’heure, icône météo, température, source (Open-Meteo avec une ville, ou Home Assistant) |
 | **Scènes lumineuses** | Lumières de chaque scène (nécessite Home Assistant connecté) |
 | **Accessibilité** | Taille du texte, animations réduites, contraste renforcé |
 | **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil) |
-| **Aide et maintenance** | Version installée, recherche de mise à jour, état des services, test de connexion, journaux, diagnostic, réinitialisation |
+| **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser les états** (relance les vérifications sans quitter les réglages), journaux, diagnostic, réinitialisation |
 
 ### 2.4 Home Assistant (facultatif)
 
@@ -127,9 +127,18 @@ Avant d’activer une scène, la TV mémorise l’état de chaque lumière et le
 
 > **Ne choisissez pas les ampoules déjà pilotées par le plugin Hue de Music Assistant.** Deux commandes simultanées sur les mêmes ampoules se gênent : les couleurs sautent et l’état d’origine est mal restitué. Réservez les scènes aux lumières que Music Assistant ne pilote pas (ou désactivez d’abord la synchronisation Hue pour ces ampoules).
 
-### 2.6 Mises à jour (version bêta)
+### 2.6 Informations et mises à jour (version bêta)
 
-Dans **Réglages > Aide et maintenance**, choisissez **Rechercher une mise à jour**. La TV consulte la liste des versions publiées sur GitHub, uniquement à ce moment-là. Elle ne télécharge ni n’installe rien.
+**Réglages > Aide et maintenance** commence par quatre fiches :
+
+- **Votre TV LG** : version de webOS, modèle, adresse IP de la TV et profil utilisé par l’application (moderne, ancien ou prudent, choisi automatiquement selon ce que la TV sait faire).
+- **Music Assistant TV Player** : version installée, bouton de recherche de mise à jour et bouton du mode d’emploi (le mode d’emploi s’affiche en français ; pour toute autre langue de l’interface, c’est la version anglaise).
+- **Serveur Music Assistant** : état (Connecté, Déconnecté ou Non configuré), adresse, port de Music Assistant, identifiant utilisé pour se connecter, port SendSpin, état de SendSpin et du pont audio local (actif ou inactif), nom du lecteur tel que Music Assistant le voit, nombre de lecteurs détectés par Music Assistant et code d’appairage de ce lecteur (affiché seulement quand vous appuyez sur **Afficher le code**, et masqué dès que vous changez de rubrique).
+- **Home Assistant** : état, adresse et identifiant utilisé.
+
+L’identifiant d’un serveur n’apparaît que lorsque la TV y est connectée. Pour Music Assistant, il est mémorisé à la connexion : si la fiche indique « Non mémorisé » alors que vous êtes connecté, reconnectez-vous une fois (**Réglages > Connexions**) pour qu’il s’affiche.
+
+Dans **Réglages > Aide et maintenance**, choisissez **Rechercher une mise à jour**. La TV consulte la liste des versions publiées sur GitHub, uniquement à ce moment-là. Elle ne télécharge ni n’installe rien. Un message indique soit que vous avez la dernière version, soit qu’une mise à jour est disponible.
 
 Si une nouvelle version est disponible, téléchargez son fichier `.ipk` sur votre ordinateur et installez-le comme à la première fois (commande `ares-install`). Vos réglages sont conservés.
 

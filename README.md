@@ -6,6 +6,7 @@ Lecteur [Music Assistant](https://www.music-assistant.io/) pour TV LG (webOS 5.x
 
 - [Télécharger la dernière version](../../releases)
 - [Manuel utilisateur](MANUEL_UTILISATEUR.md) : installation, configuration, utilisation, FAQ
+- [User manual (English)](USER_MANUAL.md): installation, configuration, use, FAQ
 
 L’installation passe par le mode développeur de la TV : voir le manuel.
 
