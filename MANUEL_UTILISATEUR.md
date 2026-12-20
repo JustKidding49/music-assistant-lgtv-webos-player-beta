@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.6.1 · TV LG (testée sur webOS 5.x)
+Version 0.6.2 · TV LG (testée sur webOS 5.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -115,10 +115,17 @@ Avec une adresse `http`, le mot de passe circule sans chiffrement sur votre rés
 
 Dans **Réglages > Scènes lumineuses**, cochez les lumières de chacune des quatre scènes :
 
-- **Ambiance** : couleurs tirées de la pochette, au rythme de la musique. Des options règlent les variations et le comportement pendant la pause.
+- **Ambiance** : couleurs tirées de la pochette, au rythme de la musique. Cinq réglages, visibles quand l’onglet Ambiance est sélectionné, adaptent l’effet à vos goûts (ils s’appliquent tout de suite, même scène en cours) :
+  - **Plage du son** : *Automatique* adapte l’intensité de la lumière au morceau, des passages calmes aux plus forts, pour que le rythme se voie mieux ; *Fixe* garde une échelle constante.
+  - **Détection des basses** : suit la grosse caisse et la basse plutôt que le volume général. Les temps forts font monter la lumière, qui retombe entre deux.
+  - **Intervalle entre les changements** (curseur, de 250 ms à 1 s) : plus il est court, plus les lumières réagissent vite. Utilisez les flèches gauche et droite de la télécommande. Au-delà de quelques changements par seconde, certaines ampoules ne suivent plus : si l’effet devient saccadé, allongez l’intervalle.
+  - **Changement de couleur** (curseur, de lent à rapide) : rythme auquel les couleurs de la pochette se succèdent.
+  - **Quand la musique est en pause** : garder une lumière douce, ou la dernière intensité.
 - **Soirée**, **Cinéma**, **Nuit** : éclairages prédéfinis.
 
 Avant d’activer une scène, la TV mémorise l’état de chaque lumière et le rétablit à la désactivation. La couleur d’une lumière éteinte au départ ne peut pas être restaurée.
+
+> **Ne choisissez pas les ampoules déjà pilotées par le plugin Hue de Music Assistant.** Deux commandes simultanées sur les mêmes ampoules se gênent : les couleurs sautent et l’état d’origine est mal restitué. Réservez les scènes aux lumières que Music Assistant ne pilote pas (ou désactivez d’abord la synchronisation Hue pour ces ampoules).
 
 ### 2.6 Mises à jour (version bêta)
 
@@ -178,6 +185,9 @@ Regardez quelle étape reste en attente. Vérifiez que Music Assistant est déma
 
 **L’onglet Home Assistant et « Scènes lumineuses » sont grisés.**
 Home Assistant n’est pas configuré ou ne répond pas. Vérifiez **Réglages > Connexions**.
+
+**Les couleurs de mes lumières sautent pendant une scène.**
+Ces lumières sont probablement aussi pilotées par le plugin Hue de Music Assistant. Retirez-les des scènes (voir la section 2.5).
 
 **Les paroles sont en retard ou en avance.**
 Elles suivent la position fournie par Music Assistant. Vérifiez qu’il s’agit bien de la même version du titre : les paroles d’une autre édition peuvent être décalées.
