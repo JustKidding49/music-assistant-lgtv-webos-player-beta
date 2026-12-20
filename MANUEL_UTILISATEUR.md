@@ -1,0 +1,198 @@
+# Music Assistant TV Player — Manuel utilisateur
+
+Version 0.6.0 · TV LG (testée sur webOS 5.x)
+
+Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
+elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
+
+**Sommaire** : [Installation](#1-installation) · [Configuration](#2-configuration) · [Utilisation](#3-utilisation) · [FAQ](#4-faq)
+
+---
+
+## 1. Installation
+
+L’application n’est pas sur le LG Content Store. Elle s’installe avec le **mode développeur** de la TV, depuis un ordinateur.
+
+### Ce qu’il faut
+
+- Une TV LG sous webOS 5.x. Les autres générations ne sont pas encore validées ; webOS 1.x n’est pas pris en charge.
+- Un serveur **Music Assistant** sur le même réseau que la TV.
+- Un ordinateur avec **Node.js** et les outils **webOS CLI** (`ares-*`) de LG.
+- Un compte développeur LG (gratuit).
+- Facultatif : **Home Assistant**, pour la météo et les scènes lumineuses.
+
+### Préparer la TV
+
+1. Installez l’application **Developer Mode** depuis le LG Content Store.
+2. Ouvrez-la, connectez-vous avec votre compte développeur LG.
+3. Activez **Dev Mode Status** ; la TV redémarre.
+4. Rouvrez l’application et activez **Key Server**. Notez l’adresse IP de la TV et la phrase secrète affichée.
+
+### Préparer l’ordinateur
+
+```powershell
+npm install -g @webos-tools/cli
+```
+
+```powershell
+ares-setup-device
+```
+
+Ajoutez la TV (nom de votre choix, son adresse IP, port `9922`, utilisateur `prisoner`), puis récupérez la clé avec la phrase secrète :
+
+```powershell
+ares-novacom --device NOM_DE_LA_TV --getkey
+```
+
+### Installer l’application
+
+Avec le fichier `.ipk` fourni :
+
+```powershell
+ares-install -d NOM_DE_LA_TV chemin\vers\com.musicassistant.tvplayer.dev.ipk
+```
+
+```powershell
+ares-launch -d NOM_DE_LA_TV com.musicassistant.tvplayer.dev
+```
+
+L’application apparaît ensuite dans la liste des applications de la TV.
+
+> **Important** : la session du mode développeur a une durée limitée. Prolongez-la régulièrement dans l’application Developer Mode, sinon la TV désinstalle les applications de développement.
+
+---
+
+## 2. Configuration
+
+### 2.1 Page de démarrage
+
+À chaque ouverture, cinq étapes sont vérifiées :
+
+| Étape | Signification |
+| --- | --- |
+| Music Assistant TV Player | L’application est prête |
+| Serveur Music Assistant | Le serveur est configuré |
+| Serveur Home Assistant | **Prêt**, **Non connecté** ou **Non configuré** (facultatif, ne bloque jamais) |
+| Sendspin | La liaison audio est établie |
+| Sortie audio | La TV est prête à jouer |
+
+Quand tout est prêt, appuyez sur **Lancer**. Le bouton **Langue**, en haut à droite, change la langue à tout moment.
+
+### 2.2 Connexion à Music Assistant
+
+Au premier lancement, deux possibilités :
+
+- **Découverte automatique** : la TV cherche les serveurs sur votre réseau. Choisissez le vôtre, puis saisissez votre identifiant et votre mot de passe Music Assistant.
+- **Configuration manuelle** : saisissez l’adresse du serveur (`192.168.x.x` ou `https://…`), le port Music Assistant (`8095`), le port Sendspin (`8927`), l’identifiant et le mot de passe.
+
+Le mot de passe sert uniquement à obtenir un jeton d’accès.
+
+Chaque TV apparaît dans Music Assistant sous un nom propre, de la forme `MA-LG-player_[nom de la TV]`.
+
+### 2.3 Réglages
+
+Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
+
+| Rubrique | Contenu |
+| --- | --- |
+| **Connexions** | Music Assistant, appairage (code de ce lecteur), Home Assistant |
+| **Affichage** | Style **moderne** ou **classique**, atténuation de l’écran après inactivité (5, 10, 2 minutes ou jamais) |
+| **Date et météo** | Format de la date et de l’heure, icône météo, température, source (Open-Meteo avec une ville, ou Home Assistant) |
+| **Scènes lumineuses** | Lumières de chaque scène (nécessite Home Assistant connecté) |
+| **Accessibilité** | Taille du texte, animations réduites, contraste renforcé |
+| **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil) |
+| **Aide et maintenance** | Version installée, recherche de mise à jour, état des services, test de connexion, journaux, diagnostic, réinitialisation |
+
+### 2.4 Home Assistant (facultatif)
+
+1. Dans Home Assistant, créez de préférence un compte réservé à la TV, **sans droits d’administrateur**.
+2. Dans **Réglages > Connexions > Home Assistant**, saisissez l’adresse (`http://192.168.x.x:8123` ou `https://…`) ou lancez la recherche automatique.
+3. Saisissez l’identifiant et le mot de passe, puis le code de double authentification s’il est demandé.
+
+Avec une adresse `http`, le mot de passe circule sans chiffrement sur votre réseau.
+
+### 2.5 Scènes lumineuses
+
+Dans **Réglages > Scènes lumineuses**, cochez les lumières de chacune des quatre scènes :
+
+- **Ambiance** : couleurs tirées de la pochette, au rythme de la musique. Des options règlent les variations et le comportement pendant la pause.
+- **Soirée**, **Cinéma**, **Nuit** : éclairages prédéfinis.
+
+Avant d’activer une scène, la TV mémorise l’état de chaque lumière et le rétablit à la désactivation. La couleur d’une lumière éteinte au départ ne peut pas être restaurée.
+
+### 2.6 Mises à jour (version bêta)
+
+Dans **Réglages > Aide et maintenance**, choisissez **Rechercher une mise à jour**. La TV consulte la liste des versions publiées sur GitHub, uniquement à ce moment-là. Elle ne télécharge ni n’installe rien.
+
+Si une nouvelle version est disponible, téléchargez son fichier `.ipk` sur votre ordinateur et installez-le comme à la première fois (commande `ares-install`). Vos réglages sont conservés.
+
+---
+
+## 3. Utilisation
+
+### 3.1 L’écran du lecteur
+
+À gauche : pochette, titre, progression et commandes (favori, lecture aléatoire, précédent, lecture/pause, suivant, répétition, volume et coupure du son). La barre de volume suit le volume de la TV.
+
+À droite, les onglets :
+
+| Onglet | Ce qu’on y fait |
+| --- | --- |
+| **File d’attente** | Voir les titres à venir ; lire maintenant, lire ensuite, retirer, enregistrer la file |
+| **Paroles** | Paroles synchronisées quand elles sont disponibles |
+| **Découvrir** | Pour vous, favoris, titres, artistes, albums, playlists et recherche |
+| **Enceintes** | Transférer la lecture ou grouper des lecteurs |
+| **Home Assistant** | Activer ou arrêter une scène lumineuse (grisé si Home Assistant n’est pas connecté) |
+
+### 3.2 Transférer et grouper
+
+- **Transférer** : choisissez un lecteur, puis **Confirmer le transfert**.
+- **Créer un groupe** : choisissez les lecteurs, puis **Ajouter au groupe**.
+- **Dissoudre** : sur la carte du **Groupe actif**, choisissez **Dissoudre le groupe**.
+
+Seuls les lecteurs compatibles entre eux, selon Music Assistant, peuvent être groupés.
+
+### 3.3 Télécommande
+
+| Touche | Action |
+| --- | --- |
+| Flèches | Se déplacer |
+| OK | Sélectionner |
+| Retour | Revenir en arrière ; depuis le lecteur, revenir à l’onglet puis quitter |
+| Lecture, pause, stop | Commandent la lecture |
+| Retour / avance rapide | Reculer ou avancer de 10 secondes |
+| Volume de la télécommande | Règle le volume de la TV uniquement |
+
+---
+
+## 4. FAQ
+
+**Le serveur n’est pas trouvé automatiquement.**
+Utilisez la configuration manuelle. La découverte ne fonctionne pas avec l’application « Music Assistant » installée dans Home Assistant.
+
+**« SendSpin ne répond pas ».**
+Vérifiez l’adresse du serveur et que le port `8927` est accessible depuis la TV.
+
+**Le bouton « Lancer » n’apparaît pas.**
+Regardez quelle étape reste en attente. Vérifiez que Music Assistant est démarré, puis relancez l’application.
+
+**L’onglet Home Assistant et « Scènes lumineuses » sont grisés.**
+Home Assistant n’est pas configuré ou ne répond pas. Vérifiez **Réglages > Connexions**.
+
+**Les paroles sont en retard ou en avance.**
+Elles suivent la position fournie par Music Assistant. Vérifiez qu’il s’agit bien de la même version du titre : les paroles d’une autre édition peuvent être décalées.
+
+**Certains titres n’ont pas de paroles.**
+Aucune source n’en propose pour ces titres.
+
+**Le transfert vers une enceinte échoue.**
+L’enceinte doit pouvoir atteindre l’adresse du fichier audio fournie par Music Assistant. Ce point dépend de la configuration de votre serveur.
+
+**L’application a disparu de la TV.**
+La session du mode développeur a expiré. Réactivez-la, puis réinstallez le fichier `.ipk`.
+
+**Comment tout effacer ?**
+**Réglages > Aide et maintenance > Réinitialiser la configuration**. L’adresse du serveur et les accès sont effacés ; l’identité du lecteur, l’appairage et la langue sont conservés.
+
+**Où trouver la version installée ?**
+**Réglages > Aide et maintenance**.
