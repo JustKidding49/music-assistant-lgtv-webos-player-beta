@@ -1,6 +1,6 @@
 # Music Assistant TV Player — User manual
 
-Version 0.6.3 · LG TV (tested on webOS 5.x)
+Version 0.6.4 · LG TV (tested on webOS 5.x)
 
 Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
@@ -96,7 +96,7 @@ Open the settings with the button at the top right, next to the time.
 | Section | Content |
 | --- | --- |
 | **Connections** | Music Assistant, Home Assistant |
-| **Display** | **Modern** or **Classic** style, screen dimming after inactivity (5, 10, 2 minutes or never) |
+| **Display** | **Modern** or **Classic** style, screen dimming after inactivity (5, 10, 2 minutes or never), **audio spectrum screensaver** (yes/no) and the delay before it starts (1, 2, 5, 10 or 15 minutes). It appears while music plays: large clock, date, animated spectrum and track title. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
 | **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant) |
 | **Light scenes** | Lights of each scene (needs Home Assistant connected) |
 | **Accessibility** | Text size, reduced animations, enhanced contrast |
