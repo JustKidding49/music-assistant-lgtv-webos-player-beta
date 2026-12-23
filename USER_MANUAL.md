@@ -1,6 +1,6 @@
 # Music Assistant TV Player — User manual
 
-Version 0.6.12 · LG TV (tested on webOS 5.x and 2.x)
+Version 0.6.14 · LG TV (tested on webOS 5.x and 2.x)
 
 Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
@@ -96,12 +96,12 @@ Open the settings with the button at the top right, next to the time.
 | Section | Content |
 | --- | --- |
 | **Connections** | Music Assistant, Home Assistant |
-| **Display** | **Modern** or **Classic** style, screen dimming after inactivity (5, 10, 2 minutes or never), **audio spectrum screensaver** (yes/no) and the delay before it starts (1, 2, 5, 10 or 15 minutes). It appears while music plays, with the time, date, title and artist. **Screensaver style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−0.3 to +0.3 s) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
+| **Display** | **Modern** or **Classic** style, **launch intro** (yes/no, applied at the next start; also not played with reduced animations), screen dimming after inactivity (5, 10, 2 minutes or never), **audio spectrum screensaver** (yes/no) and the delay before it starts (1, 2, 5, 10 or 15 minutes). It appears while music plays, with the time, date, title and artist. **Screensaver style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−0.3 to +0.3 s) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
 | **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant) |
 | **Light scenes** | Lights of each scene (needs Home Assistant connected) |
 | **Accessibility** | Text size, reduced animations, enhanced contrast |
 | **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil) |
-| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh states** button (runs the checks again without leaving the settings), logs, diagnostics, reset |
+| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, reset |
 
 ### 2.4 Home Assistant (optional)
 
@@ -148,7 +148,7 @@ If a new version is available, download its `.ipk` file on your computer and ins
 
 ### 3.1 The player screen
 
-On the left: cover, title, progress and controls (favorite, shuffle, previous, play/pause, next, repeat, volume and mute). The volume bar follows the TV's volume.
+On the left: cover, title, progress and controls (favorite, shuffle, previous, play/pause, next, repeat, autoplay ∞, volume and mute). The volume bar follows the TV's volume. Autoplay lets Music Assistant complete the queue by itself: it is off at the first launch, one press turns it on, and it stays unavailable while repeat is on.
 
 On the right, the tabs:
 
@@ -156,7 +156,7 @@ On the right, the tabs:
 | --- | --- |
 | **Queue** | See the coming tracks; play now, play next, remove, save the queue |
 | **Lyrics** | Synchronized lyrics when they are available |
-| **Discover** | For you, favorites, tracks, artists, albums, playlists and search (tracks, artists, albums and playlists, in the library and at your music providers; from Favorites, in your favorites only) |
+| **Discover** | For you, favorites, tracks, artists, albums, playlists and search (tracks, artists, albums and playlists, in the library and at your music providers; from Favorites, in your favorites only) . Selecting a track, artist, album or playlist offers: play now (replaces the queue), play next, add to queue, or add to a playlist (existing or new) |
 | **Speakers** | Transfer playback or group players |
 | **Home Assistant** | Turn a light scene on or off (greyed out if Home Assistant is not connected) |
 
@@ -192,7 +192,7 @@ Check the server address and that port `8927` can be reached from the TV.
 **The "Launch" button does not appear.**
 Look at which step stays pending. Check that Music Assistant is running, then restart the application.
 
-**The Home Assistant tab and "Light scenes" are greyed out.**
+**The Light Scene tab and "Light scenes" are greyed out.**
 Home Assistant is not configured or does not answer. Check **Settings > Connections**.
 
 **The colors of my lights jump during a scene.**
