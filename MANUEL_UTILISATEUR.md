@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.6.14 · TV LG (testée sur webOS 5.x et 2.x)
+Version 0.7.0 · TV LG (testée sur webOS 5.x et 2.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -96,10 +96,10 @@ Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
 | Rubrique | Contenu |
 | --- | --- |
 | **Connexions** | Music Assistant, Home Assistant |
-| **Affichage** | Style **moderne** ou **classique**, **intro de lancement** (oui/non, prise en compte au prochain démarrage ; non jouée non plus avec les animations réduites), atténuation de l’écran après inactivité (5, 10, 2 minutes ou jamais), **écran de veille spectre audio** (oui/non) et délai avant son lancement (1, 2, 5, 10 ou 15 minutes). Il s’affiche si une musique joue, avec l’heure, la date, le titre et l’artiste. **Style de la veille** propose douze dessins : Miroir, Soleil, Sonar, Montagnes, Barres couchées, Vinyle, Spectrogramme, Bulles, Crêtes empilées, Pulsation, Ville de nuit et Karaoké (ligne de paroles précédente, en cours et suivante). **Alterner les styles** (jamais par défaut, ou toutes les 1, 3, 5 ou 10 minutes) passe au style suivant. **Synchro du spectre** (−0,3 à +0,3 s) affine le calage sur le son. Une touche de la télécommande le ferme. Pour le lancer à la main, sélectionnez la **jaquette** sur l’écran du lecteur et appuyez sur OK |
+| **Affichage** | Style d’interface **Moderne** ou **Classique**, **intro de lancement** (oui/non, prise en compte au prochain démarrage ; non jouée non plus avec les animations réduites), **animations réduites**, atténuation de l’écran après inactivité (5, 10, 2 minutes ou jamais), **écran de veille** (oui/non), qui affiche un spectre audio. Sur « oui », ses réglages apparaissent dessous : **Délai avant déclenchement** (1, 2, 5, 10 ou 15 minutes), **Style**, **Alterner les styles** et **Synchro du spectre**. Il s’affiche si une musique joue, avec l’heure, la date, le titre et l’artiste. **Style** propose douze dessins : Miroir, Soleil, Sonar, Montagnes, Barres couchées, Vinyle, Spectrogramme, Bulles, Crêtes empilées, Pulsation, Ville de nuit et Karaoké (ligne de paroles précédente, en cours et suivante). **Alterner les styles** (jamais par défaut, ou toutes les 1, 3, 5 ou 10 minutes) passe au style suivant. **Synchro du spectre** (−60,0 à +60,0 s, avec « - » et « + » ; des appuis rapprochés accélèrent le réglage) affine le calage sur le son. Une touche de la télécommande le ferme. Pour le lancer à la main, sélectionnez la **jaquette** sur l’écran du lecteur et appuyez sur OK |
 | **Date et météo** | Format de la date et de l’heure, icône météo, température, source (Open-Meteo avec une ville, ou Home Assistant) |
-| **Scènes lumineuses** | Lumières de chaque scène (nécessite Home Assistant connecté) |
-| **Accessibilité** | Taille du texte, animations réduites, contraste renforcé |
+| **Light Scene** | Lumières de chaque scène (nécessite Home Assistant connecté) |
+| **Accessibilité** | Taille du texte, contraste renforcé |
 | **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil) |
 | **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser** dans la fiche du serveur Music Assistant (relance les vérifications sans quitter les réglages), journaux, diagnostic, réinitialisation |
 
@@ -111,9 +111,9 @@ Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
 
 Avec une adresse `http`, le mot de passe circule sans chiffrement sur votre réseau.
 
-### 2.5 Scènes lumineuses
+### 2.5 Light Scene
 
-Dans **Réglages > Scènes lumineuses**, cochez les lumières de chacune des quatre scènes :
+Dans **Réglages > Light Scene**, choisissez une scène puis cochez ses lumières. Quatre scènes sont fournies :
 
 - **Ambiance** : couleurs tirées de la pochette, au rythme de la musique. Cinq réglages, visibles quand l’onglet Ambiance est sélectionné, adaptent l’effet à vos goûts (ils s’appliquent tout de suite, même scène en cours) :
   - **Plage du son** : *Automatique* adapte l’intensité de la lumière au morceau, des passages calmes aux plus forts, pour que le rythme se voie mieux ; *Fixe* garde une échelle constante.
@@ -122,6 +122,12 @@ Dans **Réglages > Scènes lumineuses**, cochez les lumières de chacune des qua
   - **Changement de couleur** (curseur, de lent à rapide) : rythme auquel les couleurs de la pochette se succèdent.
   - **Quand la musique est en pause** : garder une lumière douce, ou la dernière intensité.
 - **Soirée**, **Cinéma**, **Nuit** : éclairages prédéfinis.
+
+Vous pouvez avoir **10 scènes au maximum** :
+
+- **Nouvelle scène** : un nom (saisi ou choisi dans la liste), une icône, une à huit couleurs parmi 30, une luminosité maximale (5 à 100 %), et au choix le suivi du rythme de la musique : les cinq réglages du rythme apparaissent alors, propres à cette scène. Cochez ensuite ses lumières.
+- **Scènes Home Assistant** : ajoute une scène créée dans Home Assistant, avec ses propres réglages. Seules les scènes faites uniquement de lumières sont acceptées, et toutes leurs lumières doivent être disponibles.
+- **Modifier** et **Supprimer** agissent sur la scène sélectionnée. Ambiance ne se supprime pas ; **Rétablir les scènes d’origine** fait revenir Soirée, Cinéma et Nuit.
 
 Avant d’activer une scène, la TV mémorise l’état de chaque lumière et le rétablit à la désactivation. La couleur d’une lumière éteinte au départ ne peut pas être restaurée.
 
@@ -148,7 +154,7 @@ Si une nouvelle version est disponible, téléchargez son fichier `.ipk` sur vot
 
 ### 3.1 L’écran du lecteur
 
-À gauche : pochette, titre, progression et commandes (favori, lecture aléatoire, précédent, lecture/pause, suivant, répétition, lecture auto ∞, volume et coupure du son). La barre de volume suit le volume de la TV. La lecture auto (Autoplay) laisse Music Assistant compléter la file tout seul : elle est désactivée au premier lancement, s’allume d’un appui et reste indisponible tant que la répétition est active.
+À gauche : pochette, titre, progression et commandes (favori, lecture aléatoire, précédent, lecture/pause, suivant, répétition, lecture continue ∞, volume et coupure du son). La barre de volume suit le volume de la TV. La lecture continue (Autoplay) laisse Music Assistant compléter la file tout seul : elle est désactivée au premier lancement, s’allume d’un appui et reste indisponible tant que la répétition est active.
 
 À droite, les onglets :
 
@@ -192,7 +198,7 @@ Vérifiez l’adresse du serveur et que le port `8927` est accessible depuis la 
 **Le bouton « Lancer » n’apparaît pas.**
 Regardez quelle étape reste en attente. Vérifiez que Music Assistant est démarré, puis relancez l’application.
 
-**L’onglet Light Scene et « Scènes lumineuses » sont grisés.**
+**L’onglet et le réglage « Light Scene » sont grisés ; les choisir affiche un message.**
 Home Assistant n’est pas configuré ou ne répond pas. Vérifiez **Réglages > Connexions**.
 
 **Les couleurs de mes lumières sautent pendant une scène.**

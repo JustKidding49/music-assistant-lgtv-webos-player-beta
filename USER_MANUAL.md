@@ -1,6 +1,6 @@
 # Music Assistant TV Player — User manual
 
-Version 0.6.14 · LG TV (tested on webOS 5.x and 2.x)
+Version 0.7.0 · LG TV (tested on webOS 5.x and 2.x)
 
 Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
@@ -96,10 +96,10 @@ Open the settings with the button at the top right, next to the time.
 | Section | Content |
 | --- | --- |
 | **Connections** | Music Assistant, Home Assistant |
-| **Display** | **Modern** or **Classic** style, **launch intro** (yes/no, applied at the next start; also not played with reduced animations), screen dimming after inactivity (5, 10, 2 minutes or never), **audio spectrum screensaver** (yes/no) and the delay before it starts (1, 2, 5, 10 or 15 minutes). It appears while music plays, with the time, date, title and artist. **Screensaver style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−0.3 to +0.3 s) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
+| **Display** | **Modern** or **Classic** style, **launch intro** (yes/no, applied at the next start; also not played with reduced animations), **reduced animations**, screen dimming after inactivity (5, 10, 2 minutes or never), **screensaver** (yes/no), which shows an audio spectrum. When on, its settings appear below: **Delay before start** (1, 2, 5, 10 or 15 minutes), **Style**, **Alternate styles** and **Spectrum sync**. It appears while music plays, with the time, date, title and artist. **Style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−60.0 to +60.0 s, with "-" and "+"; presses in quick succession go faster) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
 | **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant) |
-| **Light scenes** | Lights of each scene (needs Home Assistant connected) |
-| **Accessibility** | Text size, reduced animations, enhanced contrast |
+| **Light Scene** | Lights of each scene (needs Home Assistant connected) |
+| **Accessibility** | Text size, enhanced contrast |
 | **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil) |
 | **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, reset |
 
@@ -111,9 +111,9 @@ Open the settings with the button at the top right, next to the time.
 
 With an `http` address, the password travels unencrypted on your network.
 
-### 2.5 Light scenes
+### 2.5 Light Scene
 
-In **Settings > Light scenes**, tick the lights of each of the four scenes:
+In **Settings > Light Scene**, choose a scene, then tick its lights. Four scenes are provided:
 
 - **Ambiance**: colors taken from the cover, to the rhythm of the music. Five settings, shown when the Ambiance tab is selected, adapt the effect to your taste (they apply immediately, even while the scene is running):
   - **Sound range**: *Automatic* adapts the intensity of the light to the track, from its quiet parts to its loudest, so the rhythm shows better; *Fixed* keeps a constant scale.
@@ -122,6 +122,12 @@ In **Settings > Light scenes**, tick the lights of each of the four scenes:
   - **Color changes** (slider, from slow to fast): how quickly the colors of the cover follow one another.
   - **When the music is paused**: keep a soft light, or the last level.
 - **Party**, **Cinema**, **Night**: preset lighting.
+
+You can have **10 scenes at most**:
+
+- **New scene**: a name (typed or picked from the list), an icon, one to eight of 30 colors, a maximum brightness (5 to 100%), and optionally following the rhythm of the music: the five rhythm settings then appear, specific to that scene. Then tick its lights.
+- **Home Assistant scenes**: adds a scene made in Home Assistant, with its own settings. Only scenes made of lights are accepted, and all their lights must be available.
+- **Change** and **Remove** act on the selected scene. Ambiance cannot be removed; **Restore the original scenes** brings back Party, Cinema and Night.
 
 Before a scene is turned on, the TV remembers the state of each light and restores it when the scene is turned off. The color of a light that was off at the start cannot be restored.
 
@@ -192,7 +198,7 @@ Check the server address and that port `8927` can be reached from the TV.
 **The "Launch" button does not appear.**
 Look at which step stays pending. Check that Music Assistant is running, then restart the application.
 
-**The Light Scene tab and "Light scenes" are greyed out.**
+**The "Light Scene" tab and setting are greyed out; selecting them shows a message.**
 Home Assistant is not configured or does not answer. Check **Settings > Connections**.
 
 **The colors of my lights jump during a scene.**
